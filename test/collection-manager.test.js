@@ -57,6 +57,12 @@ test("serves the app and persists faction lists and unit changes", async (t) => 
   assert.match(pageHtml, /<option value="Chaos">Chaos<\/option>/);
   assert.match(pageHtml, /<option value="Aliens">Aliens<\/option>/);
   assert.match(pageHtml, /<select id="subfaction-select" name="subFaction" required disabled>/);
+  assert.match(pageHtml, /<select name="unitType" required>/);
+  assert.match(pageHtml, /<option value="Battleline Troop">Battleline Troop<\/option>/);
+  assert.match(pageHtml, /<option value="Monster">Monster<\/option>/);
+  assert.match(pageHtml, /<option value="Transport">Transport<\/option>/);
+  assert.match(pageHtml, /<option value="__other__">Other<\/option>/);
+  assert.match(pageHtml, /<input name="customUnitType" type="text" maxlength="100" autocomplete="off" disabled>/);
   assert.equal(page.headers.get("x-content-type-options"), "nosniff");
 
   const invalidList = await sendJson(baseUrl, "/api/lists", "POST", {

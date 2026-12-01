@@ -15,6 +15,9 @@ const customFactionLabel = document.querySelector("#custom-faction-label");
 const customFactionInput = createListForm.elements.customFaction;
 const customSubFactionLabel = document.querySelector("#custom-subfaction-label");
 const customSubFactionInput = createListForm.elements.customSubFaction;
+const unitTypeSelect = addUnitForm.elements.unitType;
+const customUnitTypeLabel = document.querySelector("#custom-unit-type-label");
+const customUnitTypeInput = addUnitForm.elements.customUnitType;
 
 let factionLists = [];
 let activeListId = null;
@@ -115,6 +118,10 @@ factionSelect.addEventListener("change", () => {
 
 subFactionSelect.addEventListener("change", () => {
   updateCustomField(subFactionSelect, customSubFactionLabel, customSubFactionInput);
+});
+
+unitTypeSelect.addEventListener("change", () => {
+  updateCustomField(unitTypeSelect, customUnitTypeLabel, customUnitTypeInput);
 });
 
 function button(label, action, className) {
@@ -248,6 +255,7 @@ document.querySelector("#create-list-button").addEventListener("click", () => {
 document.querySelector("#add-unit-button").addEventListener("click", () => {
   clearError();
   addUnitForm.reset();
+  updateCustomField(unitTypeSelect, customUnitTypeLabel, customUnitTypeInput);
   addUnitDialog.showModal();
 });
 
@@ -293,7 +301,9 @@ addUnitForm.addEventListener("submit", async (event) => {
       method: "POST",
       body: JSON.stringify({
         name: formData.get("name"),
-        unitType: formData.get("unitType"),
+        unitType: formData.get("unitType") === otherOptionValue
+          ? formData.get("customUnitType")
+          : formData.get("unitType"),
         pointValue: Number(formData.get("pointValue")),
         modelCount: Number(formData.get("modelCount")),
         wargearOptions,

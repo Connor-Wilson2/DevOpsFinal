@@ -130,7 +130,23 @@
         </label>
         <label>
           Unit type
-          <input name="unitType" type="text" maxlength="100" required autocomplete="off">
+          <select name="unitType" required>
+            <option value="">Choose a unit type</option>
+            <option value="Epic hero">Epic hero</option>
+            <option value="Character">Character</option>
+            <option value="Battleline Troop">Battleline Troop</option>
+            <option value="infantry">infantry</option>
+            <option value="Mounted">Mounted</option>
+            <option value="Monster">Monster</option>
+            <option value="Vehicle">Vehicle</option>
+            <option value="Transport">Transport</option>
+            <option value="Fortification">Fortification</option>
+            <option value="__other__">Other</option>
+          </select>
+        </label>
+        <label id="custom-unit-type-label" hidden>
+          Other unit type
+          <input name="customUnitType" type="text" maxlength="100" autocomplete="off" disabled>
         </label>
         <div class="input-pair">
           <label>
