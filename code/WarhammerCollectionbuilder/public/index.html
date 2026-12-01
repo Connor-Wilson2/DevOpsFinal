@@ -87,11 +87,28 @@
         </label>
         <label>
           Faction
-          <input name="faction" type="text" maxlength="100" required autocomplete="off">
+          <select id="faction-select" name="faction" required>
+            <option value="">Choose a faction</option>
+            <option value="Space Marines">Space Marines</option>
+            <option value="Imperial Army">Imperial Army</option>
+            <option value="Chaos">Chaos</option>
+            <option value="Aliens">Aliens</option>
+            <option value="__other__">Other</option>
+          </select>
+        </label>
+        <label id="custom-faction-label" hidden>
+          Other faction
+          <input name="customFaction" type="text" maxlength="100" autocomplete="off" disabled>
         </label>
         <label>
           Subfaction
-          <input name="subFaction" type="text" maxlength="100" required autocomplete="off">
+          <select id="subfaction-select" name="subFaction" required disabled>
+            <option value="">Choose a subfaction</option>
+          </select>
+        </label>
+        <label id="custom-subfaction-label" hidden>
+          Other subfaction
+          <input name="customSubFaction" type="text" maxlength="100" autocomplete="off" disabled>
         </label>
         <div class="dialog-actions">
           <button class="button button-secondary" type="button" data-close-dialog>Cancel</button>

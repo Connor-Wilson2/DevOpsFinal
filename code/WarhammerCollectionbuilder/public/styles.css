@@ -26,7 +26,8 @@ body {
 }
 
 button,
-input {
+input,
+select {
   font: inherit;
 }
 
@@ -440,7 +441,8 @@ p {
   font-weight: 700;
 }
 
-.form-dialog input {
+.form-dialog input,
+.form-dialog select {
   width: 100%;
   min-height: 42px;
   padding: 0 11px;
@@ -451,7 +453,8 @@ p {
   font-size: 14px;
 }
 
-.form-dialog input:focus {
+.form-dialog input:focus,
+.form-dialog select:focus {
   border-color: var(--rust);
   outline: 2px solid rgb(164 81 53 / 17%);
 }

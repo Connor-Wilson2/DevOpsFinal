@@ -51,7 +51,12 @@ test("serves the app and persists faction lists and unit changes", async (t) => 
 
   const page = await fetch(baseUrl);
   assert.equal(page.status, 200);
-  assert.match(await page.text(), /Your army lists/);
+  const pageHtml = await page.text();
+  assert.match(pageHtml, /Your army lists/);
+  assert.match(pageHtml, /<select id="faction-select" name="faction" required>/);
+  assert.match(pageHtml, /<option value="Chaos">Chaos<\/option>/);
+  assert.match(pageHtml, /<option value="Aliens">Aliens<\/option>/);
+  assert.match(pageHtml, /<select id="subfaction-select" name="subFaction" required disabled>/);
   assert.equal(page.headers.get("x-content-type-options"), "nosniff");
 
   const invalidList = await sendJson(baseUrl, "/api/lists", "POST", {

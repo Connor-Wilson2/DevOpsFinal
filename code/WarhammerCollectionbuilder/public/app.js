@@ -9,9 +9,53 @@ const createListDialog = document.querySelector("#create-list-dialog");
 const addUnitDialog = document.querySelector("#add-unit-dialog");
 const createListForm = document.querySelector("#create-list-form");
 const addUnitForm = document.querySelector("#add-unit-form");
+const factionSelect = document.querySelector("#faction-select");
+const subFactionSelect = document.querySelector("#subfaction-select");
+const customFactionLabel = document.querySelector("#custom-faction-label");
+const customFactionInput = createListForm.elements.customFaction;
+const customSubFactionLabel = document.querySelector("#custom-subfaction-label");
+const customSubFactionInput = createListForm.elements.customSubFaction;
 
 let factionLists = [];
 let activeListId = null;
+
+const otherOptionValue = "__other__";
+const subFactionsByFaction = {
+  "Space Marines": [
+    "Ultramarines",
+    "Dark Angels",
+    "Space Wolves",
+    "Blood Angels",
+    "White Scars",
+    "Salamanders",
+    "Iron Hands",
+    "Imperial Fists",
+  ],
+  "Imperial Army": [
+    "Imperial Guard",
+    "The Emperor's Guard",
+    "Sisters of Battle",
+    "Imperial Agents",
+  ],
+  Chaos: [
+    "Daemons",
+    "Chaos Undivided",
+    "Fallen Children",
+    "Death Guard",
+    "Thousand Sons",
+    "World Eaters",
+  ],
+  Aliens: [
+    "Orks",
+    "Dwarfs",
+    "Necrons",
+    "Tyranids",
+    "Genestealer Cults",
+    "Eldar",
+    "Dark Eldar",
+    "T'au",
+  ],
+};
 
 async function request(path, options = {}) {
   const response = await fetch(path, {
@@ -42,6 +86,36 @@ function clearError() {
   statusMessage.textContent = "";
   statusMessage.hidden = true;
 }
+
+function updateCustomField(select, label, input) {
+  const isOtherSelected = select.value === otherOptionValue;
+  label.hidden = !isOtherSelected;
+  input.disabled = !isOtherSelected;
+  input.required = isOtherSelected;
+  if (!isOtherSelected) {
+    input.value = "";
+  }
+}
+
+function updateSubFactionOptions() {
+  const subFactions = subFactionsByFaction[factionSelect.value] || [];
+  subFactionSelect.replaceChildren(
+    new Option("Choose a subfaction", ""),
+    ...subFactions.map((subFaction) => new Option(subFaction, subFaction)),
+    new Option("Other", otherOptionValue),
+  );
+  subFactionSelect.disabled = !factionSelect.value;
+  updateCustomField(subFactionSelect, customSubFactionLabel, customSubFactionInput);
+}
+
+factionSelect.addEventListener("change", () => {
+  updateSubFactionOptions();
+  updateCustomField(factionSelect, customFactionLabel, customFactionInput);
+});
+
+subFactionSelect.addEventListener("change", () => {
+  updateCustomField(subFactionSelect, customSubFactionLabel, customSubFactionInput);
+});
 
 function button(label, action, className) {
   const element = document.createElement("button");
@@ -166,6 +240,8 @@ async function loadLists() {
 document.querySelector("#create-list-button").addEventListener("click", () => {
   clearError();
   createListForm.reset();
+  updateSubFactionOptions();
+  updateCustomField(factionSelect, customFactionLabel, customFactionInput);
   createListDialog.showModal();
 });
 
@@ -187,8 +263,12 @@ createListForm.addEventListener("submit", async (event) => {
       method: "POST",
       body: JSON.stringify({
         title: formData.get("title"),
-        faction: formData.get("faction"),
-        subFaction: formData.get("subFaction"),
+        faction: formData.get("faction") === otherOptionValue
+          ? formData.get("customFaction")
+          : formData.get("faction"),
+        subFaction: formData.get("subFaction") === otherOptionValue
+          ? formData.get("customSubFaction")
+          : formData.get("subFaction"),
       }),
     });
     factionLists.push(list);

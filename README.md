@@ -25,7 +25,8 @@ you make a change. The file is local application data and is not committed.
 
 ## Features
 
-- Create and delete lists with a title, faction, and subfaction.
+- Create and delete lists with a title, faction, and subfaction. Choose from
+  dependent faction/subfaction dropdowns or enter custom values with “Other”.
 - Add and remove units with a type, point value, model count, and optional
   comma-separated wargear options.
 - See each list's total points.
