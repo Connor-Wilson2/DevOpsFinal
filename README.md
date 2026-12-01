@@ -1,7 +1,41 @@
-# DevOpsFinal
+# Warhammer 40,000 Collection Manager
 
-Project Proposal: Warhammer 40,000 Collection Manager
+A Node.js web app for organizing Warhammer 40,000 faction lists and their units.
 
-For my software development project, I propose creating a Java application that allows Warhammer 40,000 players to catalog, organize, and track their miniature collections. The application will provide a user interface where users can enter information about each unit they own, including faction, unit name, number of models in the unit, and individual wargear options for each model. The system will store this data in a database, allowing users to maintain a record of their collections and update it as new miniatures are acquired, or existing units are modified.
+## Requirements
 
-The application will also generate reports that group units by faction and display available unit configurations within the user's collection. This feature will help players quickly determine which armies they can field and what equipment options are available when building army lists for games. The project will require classes representing factions, units, models, and wargear, while also needing a database, data validation, and search/filter functionality. The final product will provide a practical tool for myself and others.
+- Node.js 20 or newer
+- npm
+
+## Run locally
+
+From the repository root:
+
+```sh
+npm start
+```
+
+Open <http://localhost:3000>. Set `PORT` to use a different port. The server
+listens on the local machine by default; set `HOST` only if you intentionally
+want to expose it to another interface.
+
+Faction lists and units are saved to
+`code/WarhammerCollectionbuilder/data/collections.json`, created the first time
+you make a change. The file is local application data and is not committed.
+
+## Features
+
+- Create and delete lists with a title, faction, and subfaction.
+- Add and remove units with a type, point value, model count, and optional
+  comma-separated wargear options.
+- See each list's total points.
+- Keep your changes between restarts using a local JSON data file.
+
+## Tests
+
+```sh
+npm test
+```
+
+The app uses Node.js built-in modules and does not require installing
+third-party packages.

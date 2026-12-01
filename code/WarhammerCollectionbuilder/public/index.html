@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#26352f">
+    <title>Warhammer Collection Manager</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" type="module"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Warhammer Collection Manager home">
+        <span class="brand-mark" aria-hidden="true">40K</span>
+        <span>COLLECTION MANAGER</span>
+      </a>
+      <span class="header-note">Know what you can field.</span>
+    </header>
+
+    <main class="page-shell">
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">FACTION COLLECTIONS</p>
+        <h1 id="page-title">Your army lists</h1>
+        <p class="hero-copy">Keep your forces organized, one faction at a time.</p>
+      </section>
+
+      <div id="status-message" class="status-message" role="alert" hidden></div>
+
+      <section id="lists-view" class="content-panel" aria-labelledby="lists-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR COLLECTION</p>
+            <h2 id="lists-heading">Saved lists</h2>
+          </div>
+          <button id="create-list-button" class="button button-primary" type="button">
+            <span aria-hidden="true">+</span> Create list
+          </button>
+        </div>
+        <div id="list-grid" class="list-grid"></div>
+        <div id="empty-lists" class="empty-state" hidden>
+          <span class="empty-mark" aria-hidden="true">+</span>
+          <h3>No lists yet</h3>
+          <p>Create a faction list to start organizing your collection.</p>
+        </div>
+      </section>
+
+      <section id="detail-view" class="content-panel detail-panel" aria-labelledby="detail-title" hidden>
+        <button id="back-button" class="back-button" type="button">
+          <span aria-hidden="true">&larr;</span> All lists
+        </button>
+        <div class="section-heading detail-heading">
+          <div>
+            <p class="eyebrow">FACTION LIST</p>
+            <h2 id="detail-title"></h2>
+            <p id="list-details" class="list-details"></p>
+          </div>
+          <button id="add-unit-button" class="button button-primary" type="button">
+            <span aria-hidden="true">+</span> Add unit
+          </button>
+        </div>
+        <div class="units-heading">
+          <h3>Units</h3>
+          <span id="unit-count" class="unit-count"></span>
+        </div>
+        <div id="unit-list" class="unit-list"></div>
+        <div id="empty-units" class="empty-state empty-units" hidden>
+          <h3>No units in this list</h3>
+          <p>Add a unit to keep track of its models, points, and wargear.</p>
+        </div>
+        <footer class="list-total">
+          <span>Total army points</span>
+          <strong id="points-total">0 pts</strong>
+        </footer>
+      </section>
+    </main>
+
+    <dialog id="create-list-dialog" class="form-dialog">
+      <form id="create-list-form">
+        <div class="dialog-heading">
+          <p class="eyebrow">NEW COLLECTION</p>
+          <h2>Create a faction list</h2>
+          <p>Name your list and choose its faction.</p>
+        </div>
+        <label>
+          List title
+          <input name="title" type="text" maxlength="100" required autocomplete="off">
+        </label>
+        <label>
+          Faction
+          <input name="faction" type="text" maxlength="100" required autocomplete="off">
+        </label>
+        <label>
+          Subfaction
+          <input name="subFaction" type="text" maxlength="100" required autocomplete="off">
+        </label>
+        <div class="dialog-actions">
+          <button class="button button-secondary" type="button" data-close-dialog>Cancel</button>
+          <button class="button button-primary" type="submit">Create list</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="add-unit-dialog" class="form-dialog">
+      <form id="add-unit-form">
+        <div class="dialog-heading">
+          <p class="eyebrow">BUILD YOUR FORCE</p>
+          <h2>Add a unit</h2>
+          <p>Enter the details for this unit.</p>
+        </div>
+        <label>
+          Unit name
+          <input name="name" type="text" maxlength="100" required autocomplete="off">
+        </label>
+        <label>
+          Unit type
+          <input name="unitType" type="text" maxlength="100" required autocomplete="off">
+        </label>
+        <div class="input-pair">
+          <label>
+            Point value
+            <input name="pointValue" type="number" min="0" step="1" required>
+          </label>
+          <label>
+            Model count
+            <input name="modelCount" type="number" min="1" step="1" required>
+          </label>
+        </div>
+        <label>
+          Wargear options <span class="label-note">Optional, separated by commas</span>
+          <input name="wargearOptions" type="text" maxlength="500" autocomplete="off">
+        </label>
+        <div class="dialog-actions">
+          <button class="button button-secondary" type="button" data-close-dialog>Cancel</button>
+          <button class="button button-primary" type="submit">Add unit</button>
+        </div>
+      </form>
+    </dialog>
+
+    <footer class="site-footer">
+      <span>Build your force. Track your collection.</span>
+    </footer>
+  </body>
+</html>
